@@ -1,4 +1,4 @@
-# L'Horizon Global Luxury Hotels — Portfólio Hoteleiro Interativo
+## L'Horizon Global Luxury Hotels — Portfólio Hoteleiro Interativo
 
 Modelo de site institucional e portfólio digital voltado para hotéis independentes e propriedades de alto padrão. O projeto apresenta uma coleção global com destinos no Brasil, Maldivas, Emirados Árabes, Grécia, Turquia, França e Reino Unido, além de hospedagem, experiências, gastronomia, spa e reservas.
 
@@ -46,5 +46,14 @@ Antes de liberar hospedagens como pagas, implemente e valide webhooks Asaas e pe
 
 ```text
 📁 projeto-hotel-portfolio/
-├── 📄 index.html   # Interface completa (HTML, CSS e JavaScript)
-└── 📄 README.md    # Documentação e guia de apresentação do projeto
+├── 📁 public/
+│   ├── 📁 assets/  # Imagens do site e atrações
+│   └── 📄 index.html
+├── 📁 src/
+│   └── 📄 server.js
+├── 📁 test/
+│   └── 📄 server.test.js
+├── 📁 data/       # Banco e chave locais (ignorados pelo Git)
+├── 📄 .env.example
+├── 📄 package.json
+└── 📄 README.md
