@@ -1,31 +1,34 @@
-# L'Horizon Global Luxury Hotels — Portfólio Hoteleiro Interativo
+base64-js
+=========
 
-Modelo de site institucional e portfólio digital voltado para hotéis independentes e propriedades de alto padrão. O projeto une referências icônicas da hotelaria mundial (o glamour histórico estilo *Copacabana Palace*, a imponência executiva estilo *Hilton / Waldorf Astoria* e a agilidade urbana inteligente estilo *Ibis*) com foco em atrair tanto turistas quanto o público local (Day Use, Rooftop, Gastronomia e Eventos).
+`base64-js` does basic base64 encoding/decoding in pure JS.
 
-## ✨ Principais Recursos
+[![build status](https://secure.travis-ci.org/beatgammit/base64-js.png)](http://travis-ci.org/beatgammit/base64-js)
 
-* **Design Editorial & Movimento:**
-  * Efeito **Parallax** suave na imagem de abertura.
-  * Animações **Scroll Reveal** acionadas conforme o usuário rola a página.
-  * **Marquee (Letreiro Contínuo):** Faixa animada destacando serviços abertos aos moradores locais.
-  * Efeito de brilho deslizante (*shimmer*) nos botões de ação.
-* **Três Conceitos de Hospedagem:**
-  * **Palácio Histórico (Inspiração Copacabana Palace):** Arquitetura Art Déco, piscina icônica e atmosfera clássica à beira-mar.
-  * **Torre Executiva (Inspiração Hilton / Waldorf Astoria):** Suítes panorâmicas, vistas urbanas e serviços corporativos de alto nível.
-  * **Urban Smart Stay (Inspiração Ibis):** Hospedagem ágil, coworking integrado, bar 24h e tarifas inteligentes.
-* **Atração para o Público Local:** Seção dedicada a **Day Use na Piscina & Spa**, **Rooftop Sunset & Brunch** (aberto a não-hóspedes) e **Salões de Eventos**.
-* **Calculadora de Reservas e Cotações (Modal):** Simulação interativa com cálculo automático de diárias/pacotes e geração de protocolo de atendimento.
+Many browsers already have base64 encoding/decoding functionality, but it is for text data, not all-purpose binary data.
 
-## 🛠️ Tecnologias Utilizadas
+Sometimes encoding/decoding binary data in the browser is useful, and that is what this module does.
 
-* **HTML5:** Estrutura semântica em arquivo único para fácil portabilidade e apresentação.
-* **Tailwind CSS (via CDN):** Estilização responsiva, grid flexível e paleta em azul-marinho (`#0F172A`), dourado champanhe (`#C5A059`) e marfim (`#FAF8F5`).
-* **CSS3 Customizado:** Keyframes para animações de letreiro contínuo, transições de entrada e efeitos visuais.
-* **JavaScript (Vanilla):** Renderização dinâmica dos cards, filtros por categoria, *Intersection Observer* para animações de rolagem e cálculo de tarifas.
+## install
 
-## 📂 Estrutura do Projeto no VS Code
+With [npm](https://npmjs.org) do:
 
-```text
-📁 projeto-hotel-portfolio/
-├── 📄 index.html   # Código completo (HTML, CSS e JavaScript)
-└── 📄 README.md    # Documentação e guia de apresentação do projeto
+`npm install base64-js` and `var base64js = require('base64-js')`
+
+For use in web browsers do:
+
+`<script src="base64js.min.js"></script>`
+
+[Get supported base64-js with the Tidelift Subscription](https://tidelift.com/subscription/pkg/npm-base64-js?utm_source=npm-base64-js&utm_medium=referral&utm_campaign=readme)
+
+## methods
+
+`base64js` has three exposed functions, `byteLength`, `toByteArray` and `fromByteArray`, which both take a single argument.
+
+* `byteLength` - Takes a base64 string and returns length of byte array
+* `toByteArray` - Takes a base64 string and returns a byte array
+* `fromByteArray` - Takes a byte array and returns a base64 string
+
+## license
+
+MIT
