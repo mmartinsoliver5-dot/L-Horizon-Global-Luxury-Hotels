@@ -1,34 +1,36 @@
-base64-js
-=========
+# wrappy
 
-`base64-js` does basic base64 encoding/decoding in pure JS.
+Callback wrapping utility
 
-[![build status](https://secure.travis-ci.org/beatgammit/base64-js.png)](http://travis-ci.org/beatgammit/base64-js)
+## USAGE
 
-Many browsers already have base64 encoding/decoding functionality, but it is for text data, not all-purpose binary data.
+```javascript
+var wrappy = require("wrappy")
 
-Sometimes encoding/decoding binary data in the browser is useful, and that is what this module does.
+// var wrapper = wrappy(wrapperFunction)
 
-## install
+// make sure a cb is called only once
+// See also: http://npm.im/once for this specific use case
+var once = wrappy(function (cb) {
+  var called = false
+  return function () {
+    if (called) return
+    called = true
+    return cb.apply(this, arguments)
+  }
+})
 
-With [npm](https://npmjs.org) do:
+function printBoo () {
+  console.log('boo')
+}
+// has some rando property
+printBoo.iAmBooPrinter = true
 
-`npm install base64-js` and `var base64js = require('base64-js')`
+var onlyPrintOnce = once(printBoo)
 
-For use in web browsers do:
+onlyPrintOnce() // prints 'boo'
+onlyPrintOnce() // does nothing
 
-`<script src="base64js.min.js"></script>`
-
-[Get supported base64-js with the Tidelift Subscription](https://tidelift.com/subscription/pkg/npm-base64-js?utm_source=npm-base64-js&utm_medium=referral&utm_campaign=readme)
-
-## methods
-
-`base64js` has three exposed functions, `byteLength`, `toByteArray` and `fromByteArray`, which both take a single argument.
-
-* `byteLength` - Takes a base64 string and returns length of byte array
-* `toByteArray` - Takes a base64 string and returns a byte array
-* `fromByteArray` - Takes a byte array and returns a base64 string
-
-## license
-
-MIT
+// random property is retained!
+assert.equal(onlyPrintOnce.iAmBooPrinter, true)
+```
